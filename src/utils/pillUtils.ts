@@ -68,8 +68,6 @@ const calculateBorderRadius = (
   parentPill: Pill,
   position: Position,
   size: Size,
-  isLeftPart: boolean,
-  isTopPart: boolean
 ): BorderRadius => {
   const parentPos = parentPill.position;
   const parentSize = parentPill.size;
@@ -107,7 +105,7 @@ export const splitPill = (pill: Pill, splitPos: Position): SplitResult => {
       ));
     } else {
       // Create left part
-      const leftRadius = calculateBorderRadius(pill, pill.position, { width: leftWidth, height: pill.size.height }, true, true);
+      const leftRadius = calculateBorderRadius(pill, pill.position, { width: leftWidth, height: pill.size.height });
       parts.push(createPillPart(
         pill,
         { x: pill.position.x, y: pill.position.y },
@@ -116,7 +114,7 @@ export const splitPill = (pill: Pill, splitPos: Position): SplitResult => {
       ));
 
       // Create right part
-      const rightRadius = calculateBorderRadius(pill, { x: splitPos.x, y: pill.position.y }, { width: rightWidth, height: pill.size.height }, false, true);
+      const rightRadius = calculateBorderRadius(pill, { x: splitPos.x, y: pill.position.y }, { width: rightWidth, height: pill.size.height });
       parts.push(createPillPart(
         pill,
         { x: splitPos.x, y: pill.position.y },
@@ -149,7 +147,7 @@ export const splitPill = (pill: Pill, splitPos: Position): SplitResult => {
         ));
       } else {
         // Create top part
-        const topRadius = calculateBorderRadius(part, part.position, { width: part.size.width, height: topHeight }, true, true);
+        const topRadius = calculateBorderRadius(part, part.position, { width: part.size.width, height: topHeight });
         parts.push(createPillPart(
           part,
           { x: part.position.x, y: part.position.y },
@@ -158,7 +156,7 @@ export const splitPill = (pill: Pill, splitPos: Position): SplitResult => {
         ));
 
         // Create bottom part
-        const bottomRadius = calculateBorderRadius(part, { x: part.position.x, y: splitPos.y }, { width: part.size.width, height: bottomHeight }, true, false);
+        const bottomRadius = calculateBorderRadius(part, { x: part.position.x, y: splitPos.y }, { width: part.size.width, height: bottomHeight });
         parts.push(createPillPart(
           part,
           { x: part.position.x, y: splitPos.y },
